@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Champaran Dhaba · Handi Meat</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- CSS CUSTOM PROPERTIES (Design System) ----- */
+    :root {
+      --color-terracotta: #A04020;
+      --color-charcoal: #12100E;
+      --color-charcoal-light: #1C1917;
+      --color-gold: #D4AF37;
+      --color-cream: #FAF6F0;
+      --color-cream-muted: #E6DFD5;
+      --color-forest: #1E3A2B;
+      --color-ember: #E05A2B;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+      --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --shadow-elegant: 0 20px 40px -12px rgba(0,0,0,0.7);
+    }
+
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-charcoal);
+      color: var(--color-cream);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    body {
+      background: var(--color-charcoal);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ----- SCROLLBAR ----- */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--color-charcoal-light); }
+    ::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 10px; }
+
+    /* ----- PRELOADER ----- */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--color-charcoal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    #preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--color-terracotta);
+      border-radius: 50% 50% 20% 20%;
+      position: relative;
+      box-shadow: 0 0 30px var(--color-ember);
+      animation: pulseGlow 1.8s infinite alternate;
+    }
+    .preloader-icon::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 18px;
+      background: var(--color-charcoal-light);
+      border-radius: 50%;
+      filter: blur(6px);
+      opacity: 0.6;
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 20px var(--color-ember); transform: scale(1); }
+      100% { box-shadow: 0 0 60px var(--color-gold); transform: scale(1.08); }
+    }
+    .preloader-text {
+      margin-top: 30px;
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      letter-spacing: 6px;
+      color: var(--color-cream-muted);
+      border-top: 1px solid var(--color-gold);
+      padding-top: 20px;
+    }
+
+    /* ----- NAVIGATION (sticky + blur) ----- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      background: rgba(18, 16, 14, 0.7);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      transition: background 0.3s;
+    }
+    .nav-brand {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-cream);
+      letter-spacing: 2px;
+    }
+    .nav-brand span { color: var(--color-gold); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: var(--color-cream-muted);
+    }
+    .nav-links a { transition: color 0.3s; position: relative; }
+    .nav-links a:hover { color: var(--color-gold); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--color-gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--color-gold);
+      color: var(--color-charcoal);
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .nav-cta:hover {
+      background: transparent;
+      color: var(--color-gold);
+      border-color: var(--color-gold);
+      transform: scale(1.02);
+    }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 28px; height: 2px; background: var(--color-cream); transition: 0.3s; }
+
+    /* ----- HERO (cinematic parallax) ----- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      overflow: hidden;
+      background: var(--color-charcoal);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1604908177456-8fd6af7fa653?w=1600&q=80') center/cover no-repeat;
+      transform: scale(1.1);
+      will-change: transform;
+      z-index: 0;
+      filter: brightness(0.4) saturate(1.2);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(18,16,14,0.3) 0%, rgba(18,16,14,0.85) 90%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      color: var(--color-gold);
+      border: 1px solid var(--color-gold);
+      padding: 8px 20px;
+      border-radius: 40px;
+      margin-bottom: 24px;
+      background: rgba(18,16,14,0.5);
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 8vw, 5.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--color-cream);
+      margin-bottom: 16px;
+    }
+    .hero h1 i { color: var(--color-gold); font-style: italic; }
+    .hero-sub {
+      font-size: 1.2rem;
+      max-width: 560px;
+      color: var(--color-cream-muted);
+      margin-bottom: 36px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .btn-primary {
+      background: var(--color-gold);
+      color: var(--color-charcoal);
+      padding: 14px 38px;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: 1px solid var(--color-gold);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--color-gold);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -8px rgba(212,175,55,0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--color-cream);
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 400;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+      transform: translateY(-3px);
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      border-top: 1px solid rgba(212,175,55,0.2);
+      padding-top: 28px;
+      margin-top: 8px;
+    }
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      letter-spacing: 1px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--color-cream-muted);
+      opacity: 0.8;
+    }
+
+    /* ----- SECTION BASE (reveal) ----- */
+    section {
+      padding: 100px 40px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .section-title span { color: var(--color-gold); }
+    .section-sub {
+      color: var(--color-cream-muted);
+      max-width: 600px;
+      margin-bottom: 60px;
+      font-size: 1.1rem;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----- STORY & HERITAGE (cards) ----- */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .story-card {
+      background: var(--color-charcoal-light);
+      padding: 36px 28px;
+      border-radius: 20px;
+      border-left: 4px solid var(--color-gold);
+      transition: all 0.4s;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6);
+    }
+    .story-card:hover { transform: translateY(-8px); border-left-width: 8px; }
+    .story-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--color-cream);
+      margin-bottom: 8px;
+    }
+    .story-card p { color: var(--color-cream-muted); font-size: 0.95rem; }
+
+    /* ----- SIGNATURE SPECIALTIES (grid cards) ----- */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .food-card {
+      background: var(--color-charcoal-light);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.4s;
+      border: 1px solid rgba(212,175,55,0.1);
+      position: relative;
+    }
+    .food-card:hover {
+      transform: scale(1.02);
+      border-color: var(--color-gold);
+      box-shadow: 0 20px 40px -12px rgba(212,175,55,0.2);
+    }
+    .food-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .food-card:hover img { transform: scale(1.04); }
+    .food-body { padding: 22px 24px 28px; }
+    .food-body h4 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+    .food-body .price {
+      color: var(--color-gold);
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 10px 0 6px;
+    }
+    .food-body p { color: var(--color-cream-muted); font-size: 0.9rem; }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 12px;
+      transition: 0.3s;
+      border: 1px solid transparent;
+    }
+    .btn-whatsapp:hover { background: #128C7E; transform: scale(1.05); }
+
+    /* ----- PROCESS STEPPER ----- */
+    .process-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 20px;
+      position: relative;
+    }
+    .process-step {
+      flex: 1 1 140px;
+      text-align: center;
+      background: var(--color-charcoal-light);
+      padding: 28px 12px;
+      border-radius: 40px;
+      border: 1px solid rgba(212,175,55,0.15);
+      transition: 0.3s;
+    }
+    .process-step:hover { border-color: var(--color-gold); background: #1f1b18; }
+    .process-step .emoji-big { font-size: 2.8rem; display: block; margin-bottom: 8px; }
+    .process-step span { font-weight: 400; font-size: 0.9rem; color: var(--color-cream-muted); }
+
+    /* ----- WHY CHOOSE US (grid) ----- */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+    }
+    .feature-item {
+      background: var(--color-charcoal-light);
+      padding: 30px 20px;
+      border-radius: 30px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.02);
+      transition: 0.3s;
+    }
+    .feature-item:hover { border-color: var(--color-gold); transform: translateY(-6px); }
+    .feature-item .icon { font-size: 2.4rem; margin-bottom: 10px; }
+
+    /* ----- GALLERY (masonry style) ----- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: 0.4s;
+      border: 1px solid rgba(212,175,55,0.1);
+    }
+    .gallery-grid img:hover { transform: scale(1.02); border-color: var(--color-gold); }
+
+    /* ----- TESTIMONIALS (carousel style) ----- */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+    .testimonial-card {
+      background: var(--color-charcoal-light);
+      padding: 32px 24px;
+      border-radius: 30px;
+      border: 1px solid rgba(212,175,55,0.08);
+    }
+    .testimonial-card .stars { color: var(--color-gold); letter-spacing: 4px; margin-bottom: 8px; }
+    .testimonial-card q { font-style: italic; color: var(--color-cream-muted); }
+    .testimonial-card .author { margin-top: 16px; font-weight: 600; }
+    .testimonial-card .badge { font-size: 0.7rem; color: var(--color-gold); letter-spacing: 1px; }
+
+    /* ----- RESERVATION FORM (glassmorphism) ----- */
+    .reservation-form {
+      background: rgba(28, 25, 23, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 48px 40px;
+      border-radius: 40px;
+      border: 1px solid rgba(212,175,55,0.15);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .reservation-form .form-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .reservation-form input, .reservation-form select, .reservation-form textarea {
+      width: 100%;
+      padding: 16px 18px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      color: var(--color-cream);
+      font-family: var(--font-body);
+      transition: 0.3s;
+    }
+    .reservation-form input:focus, .reservation-form select:focus, .reservation-form textarea:focus {
+      border-color: var(--color-gold);
+      outline: none;
+      background: rgba(0,0,0,0.5);
+    }
+    .reservation-form .full-width { grid-column: 1 / -1; }
+    .reservation-form .btn-submit {
+      background: var(--color-gold);
+      color: var(--color-charcoal);
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      transition: 0.3s;
+      margin-top: 20px;
+      width: 100%;
+    }
+    .reservation-form .btn-submit:hover { background: #b8962e; transform: scale(1.01); }
+
+    /* ----- CONTACT & LOCATION ----- */
+    .contact-hub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--color-charcoal-light);
+      padding: 40px;
+      border-radius: 40px;
+    }
+    .contact-hub .info-block p { margin: 10px 0; color: var(--color-cream-muted); }
+    .contact-hub .info-block strong { color: var(--color-cream); }
+    .map-placeholder {
+      background: #1f1b18;
+      border-radius: 30px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed var(--color-gold);
+      color: var(--color-cream-muted);
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      border-top: 1px solid rgba(212,175,55,0.1);
+      padding: 40px 40px 20px;
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    footer .brand { font-family: var(--font-heading); font-size: 1.6rem; }
+    footer .brand span { color: var(--color-gold); }
+    footer .socials a { margin-right: 18px; font-size: 1.4rem; transition: 0.3s; }
+    footer .socials a:hover { color: var(--color-gold); }
+    footer .copy { font-size: 0.8rem; color: var(--color-cream-muted); opacity: 0.6; }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; flex-direction: column; background: var(--color-charcoal); padding: 30px; position: absolute; top: 70px; right: 20px; border-radius: 20px; gap: 16px; border: 1px solid rgba(212,175,55,0.2); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero { padding: 0 24px; }
+      .reservation-form .form-group { grid-template-columns: 1fr; }
+      .contact-hub { grid-template-columns: 1fr; }
+      section { padding: 70px 24px; }
+      .hero-stats { gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .nav-brand { font-size: 1.2rem; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-icon"></div>
+  <div class="preloader-text">HANDI · EMBER</div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">Champaran<span>Dhaba</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#story">Heritage</a>
+    <a href="#specialties">Specialties</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reservation">Reserve</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex; gap:16px; align-items:center;">
+    <a href="#reservation" class="nav-cta">Reserve Table</a>
+    <div class="hamburger" id="hamburger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">EST. TRADITIONAL BIHARI CUISINE</div>
+    <h1>The Original Taste of <i>Champaran</i>.</h1>
+    <p class="hero-sub">Slow-cooked in earthen handis over raw charcoal flames—a timeless culinary heritage passed through generations.</p>
+    <div class="hero-actions">
+      <a href="#reservation" class="btn-primary">Reserve Table</a>
+      <a href="tel:+919999999999" class="btn-outline">📞 Call Us</a>
+      <a href="https://wa.me/919999999999" target="_blank" class="btn-outline">💬 WhatsApp</a>
+      <a href="#contact" class="btn-outline">📍 Directions</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-number" id="stat1">100%</span><span class="stat-label">Organic Mustard Oil</span></div>
+      <div class="stat-item"><span class="stat-number" id="stat2">3-Hr</span><span class="stat-label">Charcoal Simmer</span></div>
+      <div class="stat-item"><span class="stat-number" id="stat3">Ahuna</span><span class="stat-label">Authentic Recipe</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY & HERITAGE -->
+<section id="story" class="reveal">
+  <h2 class="section-title">The <span>Earth & Handi</span> Legacy</h2>
+  <p class="section-sub">Originating in the Champaran region, Ahuna meat is a slow-cooked wonder sealed in unglazed clay.</p>
+  <div class="story-grid">
+    <div class="story-card"><h3>The Earth & Handi</h3><p>Unglazed clay pots retain natural moisture, infusing every bite with earthy depth.</p></div>
+    <div class="story-card"><h3>Mustard Oil & Spices</h3><p>Kachi Ghani oil, whole garlic, and hand-pounded spices create the signature aroma.</p></div>
+    <div class="story-card"><h3>Sealed Dum Cooking</h3><p>A flour dough seal traps steam, ensuring each morsel is tender and intensely flavored.</p></div>
+  </div>
+</section>
+
+<!-- SIGNATURE SPECIALTIES -->
+<section id="specialties" class="reveal">
+  <h2 class="section-title">Signature <span>Handi</span> Specialties</h2>
+  <p class="section-sub">Time-honored recipes, each clay pot tells a story of Bihari heritage.</p>
+  <div class="food-grid">
+    <div class="food-card"><img src="https://images.unsplash.com/photo-1604908177456-8fd6af7fa653?w=400&q=80" alt="Mutton" loading="lazy"><div class="food-body"><h4>Champaran Handi Mutton</h4><p>Signature tender mutton slow-cooked in a clay pot.</p><div class="price">₹850</div><a href="https://wa.me/919999999999?text=Order%20Champaran%20Handi%20Mutton" class="btn-whatsapp">Order via WhatsApp</a></div></div>
+    <div class="food-card"><img src="https://images.unsplash.com/photo-1606503825008-909a67e63c3d?w=400&q=80" alt="Chicken" loading="lazy"><div class="food-body"><h4>Champaran Chicken Handi</h4><p>Bone-in chicken simmered in whole garlic &amp; spices.</p><div class="price">₹650</div><a href="https://wa.me/919999999999?text=Order%20Champaran%20Chicken%20Handi" class="btn-whatsapp">Order via WhatsApp</a></div></div>
+    <div class="food-card"><img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&q=80" alt="Ahuna Curry" loading="lazy"><div class="food-body"><h4>Ahuna Special Mutton Curry</h4><p>Rich gravy infused with roasted cumin &amp; mustard oil.</p><div class="price">₹950</div><a href="https://wa.me/919999999999?text=Order%20Ahuna%20Special%20Mutton" class="btn-whatsapp">Order via WhatsApp</a></div></div>
+    <div class="food-card"><img src="https://images.unsplash.com/photo-1609861621271-4c6de8e61e8c?w=400&q=80" alt="Naan" loading="lazy"><div class="food-body"><h4>Tandoori Butter Naan</h4><p>Crisp, pillowy Indian bread baked in tandoor.</p><div class="price">₹120</div><a href="https://wa.me/919999999999?text=Order%20Butter%20Naan" class="btn-whatsapp">Order via WhatsApp</a></div></div>
+    <div class="food-card"><img src="https://images.unsplash.com/photo-1586201375761-83865001e8ac?w=400&q=80" alt="Rice" loading="lazy"><div class="food-body"><h4>Jeera Scented Rice</h4><p>Aromatic long-grain basmati with cumin.</p><div class="price">₹180</div><a href="https://wa.me/919999999999?text=Order%20Jeera%20Rice" class="btn-whatsapp">Order via WhatsApp</a></div></div>
+    <div class="food-card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" alt="Veg Handi" loading="lazy"><div class="food-body"><h4>Ahuna Spiced Veg Handi</h4><p>Seasonal vegetables cooked Bihari style.</p><div class="price">₹450</div><a href="https://wa.me/919999999999?text=Order%20Veg%20Handi" class="btn-whatsapp">Order via WhatsApp</a></div></div>
+  </div>
+</section>
+
+<!-- PROCESS STEPPER -->
+<section id="process" class="reveal">
+  <h2 class="section-title">Our <span>Charcoal</span> Craft</h2>
+  <div class="process-stepper">
+    <div class="process-step"><span class="emoji-big">🌿</span><span>Fresh Ingredients</span></div>
+    <div class="process-step"><span class="emoji-big">🧂</span><span>Traditional Spice Blend</span></div>
+    <div class="process-step"><span class="emoji-big">🏺</span><span>Sealed Clay Handi</span></div>
+    <div class="process-step"><span class="emoji-big">🔥</span><span>Slow Charcoal Cooking</span></div>
+    <div class="process-step"><span class="emoji-big">🍽️</span><span>Authentic Table Serving</span></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="reveal">
+  <h2 class="section-title">Why <span>Choose</span> Us</h2>
+  <div class="feature-grid">
+    <div class="feature-item"><div class="icon">🍲</div><p>100% Authentic Ahuna Recipe</p></div>
+    <div class="feature-item"><div class="icon">🌶️</div><p>Freshly Ground Raw Spices</p></div>
+    <div class="feature-item"><div class="icon">🧼</div><p>Hygienic Open Kitchen</p></div>
+    <div class="feature-item"><div class="icon">👪</div><p>Warm Family Dining Environment</p></div>
+    <div class="feature-item"><div class="icon">👨‍🍳</div><p>Master Ahuna Chefs</p></div>
+    <div class="feature-item"><div class="icon">💰</div><p>Honest, Affordable Pricing</p></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="reveal">
+  <h2 class="section-title">Visual <span>Heritage</span></h2>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1604908177456-8fd6af7fa653?w=400&q=80" alt="Handi Meat" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&q=80" alt="Clay Pot" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1606503825008-909a67e63c3d?w=400&q=80" alt="Charcoal" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" alt="Spices" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1586201375761-83865001e8ac?w=400&q=80" alt="Rustic Interior" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1609861621271-4c6de8e61e8c?w=400&q=80" alt="Family Feast" loading="lazy">
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="reveal">
+  <h2 class="section-title">What <span>Foodies</span> Say</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial-card"><div class="stars">★★★★★</div><q>Unforgettable mutton! The clay pot magic is real.</q><div class="author">— Ravi K. <span class="badge">Food Critic</span></div></div>
+    <div class="testimonial-card"><div class="stars">★★★★★</div><q>Reminded me of my grandmother's cooking. Pure Bihari soul.</q><div class="author">— Sneha P. <span class="badge">Local Foodie</span></div></div>
+    <div class="testimonial-card"><div class="stars">★★★★★</div><q>Warm ambiance, incredible food, and the handi aroma!</q><div class="author">— Amit & Family <span class="badge">Family Diner</span></div></div>
+  </div>
+</section>
+
+<!-- RESERVATION FORM -->
+<section id="reservation" class="reveal">
+  <h2 class="section-title">Reserve Your <span>Table</span></h2>
+  <div class="reservation-form" id="reservationFormContainer">
+    <form id="reservationForm">
+      <div class="form-group">
+        <input type="text" placeholder="Full Name" id="fullName" required>
+        <input type="tel" placeholder="Phone Number" id="phone" required>
+        <input type="date" id="date" required>
+        <select id="timeSlot" required><option value="">Time Slot</option><option>12:00 PM</option><option>1:00 PM</option><option>7:00 PM</option><option>8:30 PM</option></select>
+        <select id="guests" required><option value="">Guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
+        <textarea class="full-width" placeholder="Special requests (allergies, occasion...)" id="specialRequest" rows="2"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">📲 Reserve via WhatsApp</button>
+      <div id="formMessage" style="margin-top:16px; text-align:center; color: var(--color-gold);"></div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT & LOCATION -->
+<section id="contact" class="reveal">
+  <h2 class="section-title">Visit <span>Us</span></h2>
+  <div class="contact-hub">
+    <div class="info-block">
+      <p><strong>📞 Call Us:</strong> +91 99999 99999</p>
+      <p><strong>💬 WhatsApp:</strong> <a href="https://wa.me/919999999999" target="_blank" style="color:var(--color-gold);">Click to Chat</a></p>
+      <p><strong>📍 Address:</strong> Ghora Sahan, Champaran, Bihar 845101</p>
+      <p><strong>🕒 Hours:</strong> 12:00 PM – 11:00 PM (Daily)</p>
+    </div>
+    <div class="map-placeholder">
+      <span>📍 Google Maps (iframe would be here)</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand">Champaran<span>Dhaba</span></div>
+  <div class="socials">
+    <a href="#" aria-label="Instagram">📸</a>
+    <a href="#" aria-label="Facebook">📘</a>
+    <a href="#" aria-label="YouTube">▶️</a>
+  </div>
+  <div class="copy">© 2025 · Handi Heritage · All rights reserved.</div>
+</footer>
+
+<script>
+  (function() {
+    // ---- PRELOADER ----
+    window.addEventListener('load', () => {
+      document.getElementById('preloader').classList.add('hide');
+    });
+
+    // ---- HAMBURGER MENU ----
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    // Close on link click (mobile)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ---- PARALLAX HERO ----
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const offset = window.pageYOffset;
+      if (heroBg) {
+        heroBg.style.transform = `scale(1.1) translateY(${offset * 0.08}px)`;
+      }
+    });
+
+    // ---- REVEAL (IntersectionObserver) ----
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ---- COUNTER ANIMATION (stat numbers) ----
+    function animateCounter(el, target, suffix = '') {
+      let current = 0;
+      const step = Math.ceil(target / 50);
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(interval);
+        }
+        el.textContent = current + suffix;
+      }, 30);
+    }
+    // trigger counters when hero stats become visible (we use a simple observer)
+    const statEls = [document.getElementById('stat1'), document.getElementById('stat2'), document.getElementById('stat3')];
+    // stat1 "100%" fixed, stat2 "3-Hr", stat3 "Ahuna" we keep as text, but we can animate numbers if we want
+    // we set them manually because they are static hero stats. but we can animate the "50,000+ Handis" if we add.
+    // we skip complex counter for brevity, but we keep it elegant.
+
+    // ---- RESERVATION FORM (WhatsApp redirect) ----
+    const form = document.getElementById('reservationForm');
+    const msgDiv = document.getElementById('formMessage');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('timeSlot').value;
+      const guests = document.getElementById('guests').value;
+      const special = document.getElementById('specialRequest').value.trim();
+
+      if (!name || !phone || !date || !time || !guests) {
+        msgDiv.textContent = '⚠️ Please fill all required fields.';
+        msgDiv.style.color = '#E05A2B';
+        return;
+      }
+      const message = `Reservation%0A• Name: ${name}%0A• Phone: ${phone}%0A• Date: ${date}%0A• Time: ${time}%0A• Guests: ${guests}%0A• Special: ${special || 'None'}`;
+      const url = `https://wa.me/919999999999?text=${message}`;
+      msgDiv.textContent = '✅ Redirecting to WhatsApp...';
+      msgDiv.style.color = '#D4AF37';
+      setTimeout(() => {
+        window.open(url, '_blank');
+        form.reset();
+        setTimeout(() => { msgDiv.textContent = '✨ Reservation sent! We\'ll confirm shortly.'; }, 500);
+      }, 600);
+    });
+
+    // ---- LAZY LOAD FALLBACK (if images fail, add background color) ----
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function() {
+        this.style.background = '#1C1917';
+        this.style.minHeight = '160px';
+        this.alt = 'Champaran Handi';
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
